@@ -1,0 +1,34 @@
+{
+  "canonical_31": {
+    "description": "Phase-1 NorCal analytical pool (canonical pipeline + grading path)",
+    "counties": [
+      "Butte", "Calaveras", "Colusa", "Del Norte", "El Dorado", "Glenn", "Humboldt",
+      "Inyo", "Lake", "Lassen", "Marin", "Mendocino", "Modoc", "Mono", "Monterey",
+      "Napa", "Nevada", "Plumas", "Riverside", "Sacramento", "San Benito", "Shasta",
+      "Sierra", "Siskiyou", "Solano", "Sonoma", "Sutter", "Tehama", "Trinity", "Yolo", "Yuba"
+    ]
+  },
+  "expanded_14": {
+    "description": "Added for 45-county spatial sensitivity (Bay Area + Sierra foothills + Central Valley)",
+    "counties": [
+      "Alameda", "Contra Costa", "San Francisco", "San Mateo", "Santa Clara", "Santa Cruz",
+      "Alpine", "Amador", "Placer", "Tuolumne", "Mariposa",
+      "San Joaquin", "Stanislaus", "Merced"
+    ]
+  },
+  "expanded_45": {
+    "description": "Default pipeline pool (canonical_31 + expanded_14); configured in pipeline_defaults.json"
+  },
+  "legacy_31_note": {
+    "description": "Earlier Phase-1 NorCal-only pool; kept for writeup comparison (see canonical_31 list)"
+  },
+  "ordinance_58": {
+    "description": "All California counties in ca_dcc_cultivation_ordinance_2022.csv",
+    "source": "data/raw/ca_dcc_ordinance/ca_dcc_cultivation_ordinance_2022.csv"
+  },
+  "uls_cultivation_42": {
+    "description": "Counties with at least one Cultivation licenseType row in DCC ULS export (2026-05-10)",
+    "source": "data/raw/ca_dcc_license/ca_dcc_uls_export_20260510.csv",
+    "note": "42 counties; includes SoCal (LA, SD, etc.) not in canonical_31"
+  }
+}

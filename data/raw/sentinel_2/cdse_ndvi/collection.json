@@ -1,0 +1,57 @@
+{
+  "type": "Collection",
+  "id": "cdse_ndvi_county_seasonal",
+  "title": "County Seasonal NDVI Mosaics (Sentinel-2 L2A via CDSE)",
+  "description": "Per-county, per-season median NDVI composites derived from Sentinel-2 L2A imagery. Each GeoTIFF contains a 2-band raster: band 1 is NDVI (float32), band 2 is validity mask (0/1).",
+  "spatial_extent": {
+    "region": "California, USA",
+    "geometry_source": "TIGER 2024 county bounding boxes (rectangular extents)",
+    "crs": "EPSG:4326"
+  },
+  "temporal_extent": {
+    "years": [2020, 2021, 2022, 2023, 2024, 2025],
+    "seasons": {
+      "spring": ["03-01", "05-31"],
+      "summer": ["06-01", "08-31"],
+      "fall": ["09-01", "11-30"]
+    }
+  },
+  "resolution_meters": 1000,
+  "source": {
+    "platform": "Sentinel-2",
+    "product": "L2A",
+    "bands_used": ["B04", "B08", "SCL", "dataMask"],
+    "cloud_mask": "SCL classes (cloud, shadow, snow) excluded",
+    "composite_method": "per-pixel seasonal median"
+  },
+  "api": {
+    "provider": "Copernicus Data Space Ecosystem (CDSE)",
+    "endpoint": "https://sh.dataspace.copernicus.eu",
+    "auth": "OAuth2 client credentials (CDSE_CLIENT_ID, CDSE_CLIENT_SECRET in .env)"
+  },
+  "file_naming": "ndvi_{County}_{Year}_{Season}.tif",
+  "county_pools": {
+    "canonical_31": "Phase-1 NorCal analytical pool (see config/county_pools.json)",
+    "expanded_14": "Bay Area + Sierra foothills + Central Valley (45-county sensitivity)",
+    "expanded_45": "canonical_31 + expanded_14"
+  },
+  "counties": [
+    "Butte", "Calaveras", "Colusa", "Del Norte", "El Dorado", "Glenn",
+    "Humboldt", "Inyo", "Lake", "Lassen", "Marin", "Mendocino", "Modoc",
+    "Mono", "Monterey", "Napa", "Nevada", "Plumas", "Riverside", "Sacramento",
+    "San Benito", "Shasta", "Sierra", "Siskiyou", "Solano", "Sonoma",
+    "Sutter", "Tehama", "Trinity", "Yolo", "Yuba",
+    "Alameda", "Contra Costa", "San Francisco", "San Mateo", "Santa Clara", "Santa Cruz",
+    "Alpine", "Amador", "Placer", "Tuolumne", "Mariposa",
+    "San Joaquin", "Stanislaus", "Merced"
+  ],
+  "counties_expanded_14": [
+    "Alameda", "Contra Costa", "San Francisco", "San Mateo", "Santa Clara", "Santa Cruz",
+    "Alpine", "Amador", "Placer", "Tuolumne", "Mariposa",
+    "San Joaquin", "Stanislaus", "Merced"
+  ],
+  "total_files_expected": 810,
+  "total_files_note": "45 counties × 6 years × 3 seasons = 810; canonical-only cache is 558 (31 × 18)",
+  "generated_by": "scripts/dataset/build_county_seasonal_ndvi.py",
+  "last_downloaded": "2026-05-26"
+}

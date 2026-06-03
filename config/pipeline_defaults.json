@@ -1,0 +1,19 @@
+{
+  "_comment": "Default 45-county pool. Legacy 31-county list: config/county_pools.json canonical_31.",
+  "counties": [
+    "Butte", "Calaveras", "Colusa", "Del Norte", "El Dorado", "Glenn", "Humboldt",
+    "Inyo", "Lake", "Lassen", "Marin", "Mendocino", "Modoc", "Mono", "Monterey",
+    "Napa", "Nevada", "Plumas", "Riverside", "Sacramento", "San Benito", "Shasta",
+    "Sierra", "Siskiyou", "Solano", "Sonoma", "Sutter", "Tehama", "Trinity", "Yolo", "Yuba",
+    "Alameda", "Contra Costa", "San Francisco", "San Mateo", "Santa Clara", "Santa Cruz",
+    "Alpine", "Amador", "Placer", "Tuolumne", "Mariposa",
+    "San Joaquin", "Stanislaus", "Merced"
+  ],
+  "seasons": ["spring", "summer", "fall"],
+  "years": [2020, 2021, 2022, 2023, 2024, 2025],
+  "resolution_m": 1000,
+  "geometry_source": "tiger-bbox",
+  "raster_dir": "data/raw/sentinel_2/cdse_ndvi",
+  "output_name": "county_seasonal_ndvi",
+  "output_dir": "data/processed/sentinel_2"
+}

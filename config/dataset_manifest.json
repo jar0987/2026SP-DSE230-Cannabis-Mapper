@@ -1,0 +1,48 @@
+{
+  "schema_version": 4,
+  "datasets": [
+    {
+      "id": "census_tiger_2024_county",
+      "display_name": "US Census TIGER 2024 — County polygons (nationwide)",
+      "source_type": "direct",
+      "download_url": "https://www2.census.gov/geo/tiger/TIGER2024/COUNTY/tl_2024_us_county.zip",
+      "relative_path": "raw/us_federal_census/county/tl_2024_us_county.zip",
+      "estimated_size": "81 MB",
+      "used_by": "plot_cluster_license_choropleth.py",
+      "notes": "Direct official ZIP. Pipeline reads via zip:// URI."
+    },
+    {
+      "id": "ca_dcc_uls_export",
+      "display_name": "CA DCC Unified License Search export (2026-05-10)",
+      "source_type": "manual_download",
+      "download_url": "",
+      "landing_page_url": "https://search.cannabis.ca.gov/",
+      "relative_path": "raw/ca_dcc_license/ca_dcc_uls_export_20260510.csv",
+      "estimated_size": "7.2 MB",
+      "used_by": "join_cultivation_licenses_to_ndvi.py",
+      "notes": "Manual CSV export from DCC search portal. Contains all CA license types."
+    },
+    {
+      "id": "ca_dcc_cultivation_ordinance",
+      "display_name": "CA county cultivation ordinance lookup (58 counties)",
+      "source_type": "manual_curated",
+      "download_url": "",
+      "relative_path": "raw/ca_dcc_ordinance/ca_dcc_cultivation_ordinance_2022.csv",
+      "estimated_size": "12 KB",
+      "used_by": "cluster_license_density_analysis.py",
+      "notes": "Hand-curated from DCC reference. Drives Bucket A/B classification."
+    },
+    {
+      "id": "sentinel2_ndvi_cdse",
+      "display_name": "Sentinel-2 NDVI seasonal medians via CDSE API",
+      "source_type": "auth_api",
+      "download_url": "",
+      "landing_page_url": "https://dataspace.copernicus.eu/",
+      "helper_url": "https://documentation.dataspace.copernicus.eu/APIs/Token.html",
+      "relative_path": "raw/sentinel_2/cdse_ndvi/",
+      "estimated_size": "810 TIFs (45 counties × 3 seasons × 6 years, 2020-2025)",
+      "used_by": "build_county_seasonal_ndvi.py",
+      "notes": "CDSE credentials required (.env). County lists and defaults: config/county_pools.json and config/pipeline_defaults.json. Not downloaded via manifest — built via CDSE API."
+    }
+  ]
+}
